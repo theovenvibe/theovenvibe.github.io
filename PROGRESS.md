@@ -972,3 +972,15 @@ Owner authorized coordinated release and manual verification after live. Stack13
 - Core preview and subsequent festival preview explicitly approved. PRs146–149 merged bottom-up to develop (5bed461). Integrated build/search/cart/delivery checks passed; 19 proposed indexable pages, 41 menu entities, eight articles. Gallery38/38 and browser hash revelation confirmed. Original menu/config/images/quote engine and Umami are unchanged.
 - Correct Google account/property verified: owner, generative-AI Include already enabled, robots valid; pre-release overview49 web clicks and14 indexed/six not-indexed pages. Further search account statuses and actual production rollout must be checked separately.
 - Organic Google Business/Instagram copy prepared in the parent output folder. No social publication, ad spend, order, enquiry or push notification submitted. Release PR and actual deployment/audit evidence follow in the workspace checkpoint and GitHub Actions.
+
+## 2026-10-17 — Future festival-removal skills
+
+- Owner requested three readable skills for post-event cleanup and GitHub publication: remove-durga-puja-promotion, remove-navaratri-special, remove-diwali-promotion. Added exact source locations, campaign timing, archive/date handling, UI/catalogue/schema checks and shared feature-to-develop-to-main release instructions. Added AGENTS routing and pending tasks in TODO/SEARCH_TODO/handoff.
+- Navaratri's existing cutoff is 21 October 06:00 IST. Documented scheduled rebuild's one-time guard and the difference between hidden UI, published JSON/schema and an actual successful deployment. Retain the seven source records and photos; future retirement makes only those dishes unavailable. Diwali uses ordinary dishes: do not disable them.
+- This change is documentation only: no current promotion/menu removal, source code, image, Umami, account, workflow or production setting change. All three SKILL.md files passed the skill-creator validator (PyYAML isolated in a temporary folder); build passed with zero errors/warnings and nine existing hints. Search QA passed all 19 sitemap pages and 41 menu entities; diff whitespace checks passed. GitHub PR evidence is recorded in the parent continuation checkpoint.
+
+
+## 2026-11-30 — Remove three Signature Pizzas
+
+- Owner requested complete removal and immediate publication of Creamy Mushroom Delight Pizza, Mexican Heatwave Pizza and Smoky Tandoori Mushroom Pizza. Deleted only catalogue records SIG2026001–SIG2026003 and their six WebP/AVIF images; no combo references exist. All remaining catalogue records and business configuration preserved.
+- Work isolated from unfinished mobile-ordering changes in the original checkout. Build passed (0 errors, 0 warnings, 9 existing hints); menu/cart/gallery (38/38)/search checks passed. Rendered QA passed with valid JSON-LD, matching configured ratings, no emoji/non-veg terms/missing alt attributes, and no removed product names, codes or images in the build. Deployment and live verification pending.
