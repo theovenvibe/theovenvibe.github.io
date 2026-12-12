@@ -19,10 +19,10 @@
     },
     "hours": {
       "open": "11:30",
-      "close": "23:30",
+      "close": "23:00",
       "days": "Mo-Su",
-      "display": "11:30 AM – 11:30 PM, all days",
-      "_late_night_comment": "Late-night (after 11:30 PM): ₹50 kitchen reopen per order, full advance payment, limited menu (mostly pizza, sandwiches, fries)."
+      "display": "11:30 AM – 11:00 PM, all days",
+      "_late_night_comment": "Late-night (from 11:00 PM): ₹50 kitchen reopen per order, full advance payment, limited menu (mostly pizza, sandwiches, fries)."
     },
     "instagram": "https://instagram.com/theovenvibe",
     "google_business_url": "https://share.google/wlwoG9JmeY3KV3dWU"
@@ -60,7 +60,7 @@
     ],
     "beyond_note": "Beyond 6 km, order through Zomato or Swiggy — they cover the distance, we cook the food.",
     "late_night": {
-      "from": "23:30",
+      "from": "23:00",
       "to": "02:00",
       "prepaid": true,
       "note": "After closing we fire the oven again just for your order.",

@@ -28,6 +28,7 @@ import {
   lateNightDeliveryBands,
 } from '../lib/data';
 import { breadcrumbJsonLd } from '../lib/seo';
+import { formatTime } from '../lib/pricing';
 import OrderOptions from '../components/OrderOptions.astro';
 import OrderQuote from '../components/OrderQuote.astro';
 import '../styles/order-form.css';
@@ -140,7 +141,7 @@ const calcConfig = {
         <div class="latenight-why">
           <h3>Ordering late? Here's what the extra charges are for</h3>
           <p class="latenight-why__intro">
-            We close at {site.business.hours.close === '23:30' ? '11:30 PM' : site.business.hours.close}.
+            We close at {formatTime(site.business.hours.close)}.
             An order after that means opening the kitchen again, and that costs us real money —
             so it costs you a bit more. The kitchen reopen charge is added once; delivery uses the normal distance rate.
           </p>
