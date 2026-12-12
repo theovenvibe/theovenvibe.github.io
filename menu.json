@@ -168,7 +168,7 @@
       "display_name": "Schezwan Corn Crunch Pizza 🌶️",
       "price": 239,
       "description": "[veg preparation] Sweet-spicy Schezwan pizza with golden corn, mozzarella, onion, capsicum, black olives and red paprika. 8-inch, 4 slices. No egg.",
-      "status": "available"
+      "status": "unavailable"
     },
     {
       "product_code": "900000005",
@@ -179,7 +179,7 @@
       "display_name": "Pickle Pop Pizza",
       "price": 269,
       "description": "[veg preparation] Tangy gherkin pizza with mozzarella, onion, capsicum, green olives, jalapeños, creamy mayo and Italian herbs. 8-inch, 4 slices. No egg.",
-      "status": "available"
+      "status": "unavailable"
     },
     {
       "product_code": "900000006",
