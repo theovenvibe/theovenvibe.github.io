@@ -284,7 +284,7 @@ export const lateNightReasons = [
  * of these are always paired with the calculator link wherever they render.
  * The surcharge, standard delivery, and full advance rule come from config.
  */
-export const lateNightBannerLine = `Late night after ${formatTime(site.delivery.late_night.from)}: normal delivery charges + ₹${site.delivery.late_night.kitchen_charge} kitchen reopen · full advance payment required`;
+export const lateNightBannerLine = `Late night from ${formatTime(site.delivery.late_night.from)}: normal delivery charges + ₹${site.delivery.late_night.kitchen_charge} kitchen reopen · full advance payment required`;
 
 /**
  * Rain is a standing POLICY disclosure — it stays on the banner regardless
