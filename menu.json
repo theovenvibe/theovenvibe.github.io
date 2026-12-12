@@ -409,8 +409,7 @@
       "display_name": "Diet Coke 330ml",
       "price": 50,
       "description": "[veg preparation] Chilled 330 ml can of Diet Coke.",
-      "status": "available",
-      "combo_only": true
+      "status": "available"
     },
     {
       "product_code": "900000015",
@@ -421,7 +420,7 @@
       "display_name": "Diet Coke 200ml",
       "price": 30,
       "description": "[veg preparation] Chilled 200 ml bottle of Diet Coke.",
-      "status": "available"
+      "status": "unavailable"
     },
     {
       "product_code": "900000012",
