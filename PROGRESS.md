@@ -1,3 +1,42 @@
+## 2026-12-12 — December menu refresh ready for local approval
+
+Local frontend branch: `feature/december-menu-refresh`. Local Worker branch:
+`feature/website-late-night-cutoff` in the sibling backend checkout.
+Both contain uncommitted changes. No push, merge, deployment, Zomato changes,
+or production orders or alerts were made.
+
+- Added the five Burgers at ₹89/₹89/₹99/₹99/₹109 and four new combos.
+  Retired the Ultimate Cheese Meal Box and hid Diet Coke 330ml from
+  standalone ordering. Restored the three Fizz combos with the 330 ml can
+  as a combo-only component (Firecracker ₹319, Corn Crunch ₹289, Farmhouse
+  ₹299). Photo-less cards use a compact text-first layout.
+- The other six combos are each rounded up ₹1 from the standalone
+  sum before Dough. In menu order: Fiesta ₹309, Midnight ₹219, Farmhouse
+  with Oreo ₹409, Herb Paneer with KitKat ₹399, Alfredo with Large Peri
+  Peri Fries ₹339, Korean Maggi with Small Peri Peri Fries ₹239.
+- All four fries now put Small or Large in the actual item name. Both
+  pasta/Maggi combo names include their fries size, preserving catalogue IDs.
+  The shared checkout name feeds the Worker item snapshot and quote text.
+- Added Extra Capsicum, Extra Jalapeños, Extra Red Paprika, Extra Black
+  Olives, Extra Green Olives and Extra Cheese Slice at ₹29 each. Extra
+  Sweet Corn and Extra Baby Corn are ₹29, Extra Paneer is ₹39. Pizza
+  and burger extras are tied to the appropriate categories. Combo extras
+  follow their main item.
+- The website window is 23:00–02:00 IST with ₹50 once per order, full
+  advance, standard distance rates, no free delivery and the existing
+  conditional rain charge. Both pasta and Maggi combos are disabled in
+  this window. The earlier browser check verified the 23:00 boundary.
+- The final frontend build and delivery, menu, gallery, cart and Dough
+  checks passed. The full Worker verification passed against this catalogue.
+  Chrome checkout displayed all six explicit fries labels and the intended
+  toppings. A disposable local Worker order confirmed identical size labels
+  in the Kitchen detail response and intercepted ntfy alert. No real order
+  or alert was sent.
+
+Chrome is open at http://127.0.0.1:4321/menu/#sec-combos. After owner
+approval, release both repositories through their documented workflow.
+
+
 ## 2026-10-11 — Navaratri Special menu review branch
 
 Added seven local website menu items in the new first category, Navaratri Special,

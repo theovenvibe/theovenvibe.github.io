@@ -22,7 +22,7 @@ All thresholds are inclusive. The owner approved the outer-band thresholds
 during local preview review. Free delivery does not apply late at night;
 rain and other applicable surcharges remain separate.
 
-From 11:30 PM through 2:00 AM, delivery uses the same distance rate. A single
+From 11:00 PM through 2:00 AM, delivery uses the same distance rate. A single
 ₹50 kitchen reopen surge applies once per order, including pickup. The full
 final payable total must be received before the owner accepts the order.
 The site has no payment gateway: checkout hands the quote to WhatsApp, the
