@@ -37,12 +37,13 @@ interface Props {
 const { img, title, description, price, meta = [], extraClass, cartId } = Astro.props;
 const photos = Array.isArray(img) ? img : [img];
 const hasGallery = photos.length > 1;
+const textOnly = photos[0].placeholder === true;
 ---
 
-<article id={cartId ? `dish-${cartId}` : undefined} class:list={['menu-card', extraClass]}>
+<article id={cartId ? `dish-${cartId}` : undefined} class:list={['menu-card', textOnly && 'menu-card--text-only', extraClass]}>
   <div class="menu-card-inner">
     {
-      hasGallery ? (
+      !textOnly && (hasGallery ? (
         <div class="menu-card-gallery">
           {/*
             The swipe itself is CSS scroll-snap, so it works with no JS at all:
@@ -89,7 +90,7 @@ const hasGallery = photos.length > 1;
           <source type="image/webp" srcset={photos[0].webp} />
           <img src={photos[0].webp} alt={title} class="menu-card-img" loading="lazy" />
         </picture>
-      )
+      ))
     }
     <div class="menu-card-body">
       <h3 class="menu-card-title">{title}</h3>
@@ -128,6 +129,31 @@ const hasGallery = photos.length > 1;
     </div>
   </div>
 </article>
+
+
+<style>
+  .menu-card--text-only {
+    min-height: 11rem;
+    border-top: 3px solid var(--color-primary);
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--color-primary) 7%, var(--color-bg-surface)),
+      var(--color-bg-surface) 70%
+    );
+  }
+
+  .menu-card--text-only .menu-card-body {
+    padding: clamp(1rem, 2.6vw, 1.4rem);
+  }
+
+  .menu-card--text-only .menu-card-title {
+    font-size: 1.1rem;
+  }
+
+  .menu-card--text-only .menu-card-foot {
+    margin-top: auto;
+  }
+</style>
 
 {/*
   Dots + desktop arrows. Astro hoists this once for the whole page no matter

@@ -108,12 +108,13 @@ export function displayDescription(item: { description: string }): string {
   return tidy(item.description.replace(/\[[^\]]*\]/g, '').replace(EMOJI, ''));
 }
 
-export const availableItems = menu.Menu_Items.filter((i) => i.status === 'available');
+const availableComponents = menu.Menu_Items.filter((item) => item.status === 'available');
+export const availableItems = availableComponents.filter((item) => !item.combo_only);
 export const availableCombos = menu.Combos.filter((c) => c.status === 'available');
 export const availableAddons = menu.Add_ons.filter((a) => a.status === 'available');
 
 /** Categories in menu.json order, each with its available items. */
-export const categories: { name: string; items: MenuItem[] }[] = groupMenuCategories(menu.Menu_Items,menu.Menu_Categories);
+export const categories: { name: string; items: MenuItem[] }[] = groupMenuCategories(availableItems,menu.Menu_Categories);
 
 export const heroDish: MenuItem =
   availableItems.find((i) => i.product_code === site.hero_dish_code) ??
@@ -141,16 +142,28 @@ export interface OrderableRow {
   lateNight: boolean;
   /** The heading this belongs under — a category name, "Combos" or "Add-ons". */
   group: string;
-  /** Allowed extras for this item; absent means all extras (legacy combo behavior). */
+  /** Allowed extras for the dish or the main item in a combo. */
   addonIds?: string[];
 }
 
 const lateNightOffCategories = new Set(site.delivery.late_night.unavailable_categories);
 const lateNightOffItems = new Set(site.delivery.late_night.unavailable_items);
+const itemsByCode = new Map(availableComponents.map((item) => [item.product_code, item]));
+const allAddonCodes = availableAddons.map((addon) => addon.addon_code);
+
+function addonIdsFor(item: MenuItem): string[] {
+  return allowedAddonCodes(item.product_code, item.category, allAddonCodes, menu.Addon_Mappings)
+    .map((code) => `addon-${code}`);
+}
+
 
 /** Only the boiling stations shut after closing — everything else stays on. */
 function servedLateNight(category: string, itemName: string): boolean {
   return !lateNightOffCategories.has(category) && !lateNightOffItems.has(itemName);
+}
+
+function itemServedLateNight(item: MenuItem): boolean {
+  return item.late_night_available ?? servedLateNight(item.category, item.item_name);
 }
 
 /**
@@ -164,18 +177,26 @@ export const orderCatalog: OrderableRow[] = [
       id: `item-${i.product_code}`,
       name: displayName(i.display_name || i.item_name),
       price: i.price,
-      lateNight: i.late_night_available ?? servedLateNight(name, i.item_name),
+      lateNight: itemServedLateNight(i),
       group: name,
-      addonIds: allowedAddonCodes(i.product_code,name,availableAddons.map(a=>a.addon_code),menu.Addon_Mappings).map(code=>`addon-${code}`),
+      addonIds: addonIdsFor(i),
     })),
   ),
-  ...availableCombos.map((c) => ({
-    id: `combo-${c.combo_code}`,
-    name: displayName(c.combo_name),
-    price: c.combo_price,
-    lateNight: c.late_night_available ?? !lateNightOffItems.has(c.combo_name),
-    group: 'Combos',
-  })),
+  ...availableCombos.map((combo) => {
+    const main = itemsByCode.get(combo.items_included[0]);
+    return {
+      id: `combo-${combo.combo_code}`,
+      name: displayName(combo.combo_name),
+      price: combo.combo_price,
+      lateNight: (combo.late_night_available ?? !lateNightOffItems.has(combo.combo_name)) &&
+        combo.items_included.every((code) => {
+          const item = itemsByCode.get(code);
+          return item !== undefined && itemServedLateNight(item);
+        }),
+      group: 'Combos',
+      addonIds: main ? addonIdsFor(main) : [],
+    };
+  }),
   ...availableAddons.map((a) => ({
     id: `addon-${a.addon_code}`,
     name: displayName(a.addon_name),
@@ -292,6 +313,7 @@ const MAX_PHOTOS_PER_ITEM = 8;
 export interface MenuImage {
   avif: string | null;
   webp: string;
+  placeholder?: true;
 }
 
 /**
@@ -314,7 +336,7 @@ export function imageFor(entry: MenuItem | Combo | Addon): MenuImage {
     }
   }
   console.warn(`[menu] no image found for code ${code} — using brand placeholder`);
-  return { avif: null, webp: PLACEHOLDER };
+  return { avif: null, webp: PLACEHOLDER, placeholder: true };
 }
 
 /**
