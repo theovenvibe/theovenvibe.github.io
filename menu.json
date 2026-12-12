@@ -168,7 +168,8 @@
       "display_name": "Schezwan Corn Crunch Pizza 🌶️",
       "price": 239,
       "description": "[veg preparation] Sweet-spicy Schezwan pizza with golden corn, mozzarella, onion, capsicum, black olives and red paprika. 8-inch, 4 slices. No egg.",
-      "status": "unavailable"
+      "status": "available",
+      "combo_only": true
     },
     {
       "product_code": "900000005",
