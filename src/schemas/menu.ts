@@ -34,6 +34,8 @@ export const menuItemSchema = z.object({
   price,
   description: z.string().min(1),
   status,
+  /** Available as a combo component, with no standalone customer listing. */
+  combo_only: z.boolean().optional(),
   /** Optional override; when absent, veg is derived from the description marker. */
   veg: z.boolean().optional(),
   /** Optional override; defaults to product_code. */

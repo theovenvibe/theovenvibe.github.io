@@ -15,8 +15,11 @@ const menu = graphs(renderedMenu).find(n => n['@type']?.includes('Restaurant')).
 const records = menu.hasMenuSection.flatMap(s => s.hasMenuItem);
 const published = JSON.parse(readFileSync(join(root, 'menu.json'), 'utf8'));
 // The published catalogue already applies time-limited campaign expiry.
-const expected = [...published.Menu_Items.filter(i => i.status === 'available').map(i => ({code: i.product_code, price:i.price, kind:'item'})), ...published.Combos.filter(i => i.status === 'available').map(i => ({code:i.combo_code,price:i.combo_price,kind:'combo'}))];
+const expected = [...published.Menu_Items.filter(i => i.status === 'available' && !i.combo_only).map(i => ({code: i.product_code, price:i.price, kind:'item'})), ...published.Combos.filter(i => i.status === 'available').map(i => ({code:i.combo_code,price:i.combo_price,kind:'combo'}))];
 assert.equal(records.length, expected.length, 'Schema and live catalogue counts agree');
+for (const item of published.Menu_Items.filter(i => i.combo_only)) {
+  assert.ok(!renderedMenu.includes(`id="dish-item-${item.product_code}"`), 'Combo-only component has no standalone menu card');
+}
 for (const entry of expected) {
   assert.ok(source[entry.kind === 'item' ? 'Menu_Items' : 'Combos'].some(i => String(i[entry.kind === 'item' ? 'product_code' : 'combo_code']) === String(entry.code)));
   const id = `dish-${entry.kind}-${entry.code}`;
