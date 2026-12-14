@@ -8,6 +8,8 @@
  */
 import AccordionItem from './AccordionItem.astro';
 import MenuCard from './MenuCard.astro';
+import ChristmasCombos from './ChristmasCombos.astro';
+import { christmasWindow } from '../lib/data';
 import {categoryAnchor} from '../lib/menu-categories';
 import {
   menu,
@@ -40,9 +42,12 @@ function comboDescription(combo: (typeof availableCombos)[number]): string {
 
 <nav class="menu-category-nav" aria-label="Menu categories">
   {specialCategory && <a data-navaratri-special href={`#${categoryAnchor(specialCategory.name)}`}>{specialCategory.name}</a>}
+  {christmasWindow && <a href="#christmas-combos" data-christmas-window={JSON.stringify(christmasWindow)} hidden>Christmas Combos</a>}
   {availableCombos.length > 0 && <a href="#sec-combos">Combos</a>}
   {remainingCategories.map(({ name }) => <a href={`#${categoryAnchor(name)}`}>{name}</a>)}
 </nav>
+
+<ChristmasCombos />
 
 {
   specialCategory && (

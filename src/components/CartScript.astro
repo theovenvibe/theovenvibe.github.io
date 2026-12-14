@@ -38,9 +38,10 @@ const { showFab = true } = Astro.props;
 {showFab && <CartFab />}
 
 <script>
-  import { addItem, cartCount, onCartChange } from '../lib/cart';
+  import { addItem, cartCount, getCart, onCartChange } from '../lib/cart';
   import { reportStage } from '../lib/campaign';
   import { getDeviceId } from '../lib/device';
+  import { watchChristmas, inOrderWindow, orderClock, christmasPreview } from '../lib/christmas-window';
   import { deliveryPaused, deliveryPauseMessage, type DeliveryAvailability } from '../lib/delivery-availability';
 
   /* A friend's link lands as ?r=OV4F2K. Stored rather than read at checkout,
@@ -655,7 +656,7 @@ const { showFab = true } = Astro.props;
         // Older Workers answered without this field. Treating "absent" as "no
         // offers" keeps a stale deployment showing honest normal prices rather
         // than crashing the painter and freezing the sold-out list with it.
-        offers = d.offers ?? {};
+        offers = Object.fromEntries(Object.entries(d.offers ?? {}).filter(([code]) => !code.startsWith('XMAS26-'))) as typeof offers;
         // An older Worker has no `store` key; absent means open, which is the
         // safe direction and what the site did before this existed.
         store = d.store ?? { open: true, reason: null, message: null, until: null };
@@ -673,6 +674,7 @@ const { showFab = true } = Astro.props;
       });
   }
 
+  watchChristmas();
   paintButtons();
   refreshAvailability();
 
@@ -728,7 +730,13 @@ const { showFab = true } = Astro.props;
     if (!btn) return;
     const id = btn.dataset.cartId;
     if (!id) return;
+    const scheduled = btn.closest<HTMLElement>('[data-christmas-window]')?.dataset.christmasWindow;
+    if (scheduled && !inOrderWindow(JSON.parse(scheduled), orderClock().getTime())) return;
 
+    if (scheduled && getCart().some(line => line.id.startsWith('combo-XMAS26-'))) {
+      window.location.assign('/checkout/');
+      return;
+    }
     addItem(id, 1);
 
     // The funnel's basket step, recorded where a basket is actually made.
@@ -742,7 +750,7 @@ const { showFab = true } = Astro.props;
     //
     // The Worker keeps one row per device per stage, so a customer adding six
     // things is one basket. Sends nothing for a visitor with no campaign code.
-    reportStage(document.getElementById('lateNightWindow')?.dataset.worker ?? '', 'cart');
+    if (!christmasPreview()) reportStage(document.getElementById('lateNightWindow')?.dataset.worker ?? '', 'cart');
 
     // Say so on the button. Without this the only feedback is a badge in the
     // far corner, which is easy to miss — and a customer who thinks the tap

@@ -1,0 +1,34 @@
+---
+import MenuCard from './MenuCard.astro';
+import { christmasCombos, christmasWindow, CHRISTMAS_GROUP, galleryFor, displayDescription, comboCartId } from '../lib/data';
+---
+
+{christmasWindow && (
+  <section id="christmas-combos" class="christmas-combos" aria-labelledby="christmas-combos-title"
+    data-christmas-window={JSON.stringify(christmasWindow)} hidden>
+    <header>
+      {import.meta.env.DEV && <p>Local preview with a simulated date. Checkout uses sample Dough.</p>}
+      <h2 id="christmas-combos-title">{CHRISTMAS_GROUP}</h2>
+      <p>24–27 December. One Christmas combo per order. No Dough earned or redeemed on these combos. Usual delivery and late-night charges apply.</p>
+    </header>
+    <div class="menu-items combo-list">
+      {christmasCombos.map(combo => (
+        <MenuCard img={galleryFor(combo)} title={combo.combo_name} description={displayDescription(combo)}
+          price={combo.combo_price} cartId={comboCartId(combo.combo_code)} />
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .christmas-combos {
+    padding: clamp(1rem, 3vw, 2rem);
+    margin-bottom: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 10%, var(--color-bg-surface)), var(--color-bg-surface));
+  }
+  .christmas-combos header { margin-bottom: 1rem; }
+  .christmas-combos h2 { margin: 0 0 .25rem; }
+  .christmas-combos p { margin: 0; color: var(--color-text-muted); }
+</style>
