@@ -24,6 +24,8 @@ import Layout from '../layouts/Layout.astro';
 import {
   site,
   orderCatalogGroups,
+  christmasWindow,
+  CHRISTMAS_GROUP,
   lateNightTimeRange,
   lateNightDeliveryBands,
 } from '../lib/data';
@@ -122,7 +124,7 @@ const calcConfig = {
           </li>
           <li>
             Dough comes off items at their normal price — anything already on offer, and drinks,
-            are not included. One discount at a time. You still earn Dough on the whole order.
+            are not included. One discount at a time. You still earn Dough on eligible food.
           </li>
           <li>
             Ordering for later? If it rains when we ride out, ₹{d.rain.surcharge} is added on
@@ -206,10 +208,10 @@ const calcConfig = {
           <div class="calc-items">
             {
               itemGroups.map((group) => (
-                <fieldset class="calc-group" data-navaratri-special={group.name === 'Navaratri Special' ? '' : undefined}>
+                <fieldset class="calc-group" data-navaratri-special={group.name === 'Navaratri Special' ? '' : undefined} data-christmas-window={group.name === CHRISTMAS_GROUP ? JSON.stringify(christmasWindow) : undefined} hidden={group.name === CHRISTMAS_GROUP}>
                   <legend>{group.name}</legend>
                   {group.rows.map((row) => (
-                    <div class="item-row" data-id={row.id} data-name={row.name} data-price={row.price} data-late-night={String(row.lateNight)}>
+                    <div class="item-row" data-id={row.id} data-name={row.name} data-price={row.price} data-late-night={String(row.lateNight)} data-contents={row.contents}>
                       <div class="item-row-info">
                         <span class="item-row-name">{row.name}</span>
                         <span class="item-row-price">₹{row.price}</span>
@@ -250,11 +252,13 @@ const calcConfig = {
 
 <script>
   import { initOrderForm, type BasketRow, type OrderFormConfig } from '../lib/order-form';
+  import { christmasPreview, watchChristmas, type OrderWindow } from '../lib/christmas-window';
   import { replaceCart } from '../lib/cart';
   import { navaratriExpired } from '../lib/navaratri-window';
 
   const configEl = document.getElementById('calc-config');
   const CFG: OrderFormConfig = JSON.parse(configEl?.textContent ?? '{}');
+  if (christmasPreview()) CFG.workerUrl = '';
 
   // The calculator's basket is the whole menu with a stepper on every line, so
   // a row exists even at quantity zero. (Checkout's basket is the opposite:
@@ -285,6 +289,8 @@ const calcConfig = {
     name: row.dataset.name as string,
     price: Number(row.dataset.price),
     normalPrice: undefined as number | undefined,
+    orderWindow: JSON.parse(row.closest<HTMLElement>('[data-christmas-window]')?.dataset.christmasWindow ?? 'null') as OrderWindow | null ?? undefined,
+    contents: row.dataset.contents,
     lateNight: row.dataset.lateNight === 'true',
     getQty: () => Number(qtyEl(row).textContent) || 0,
     setQty(n: number) {
@@ -294,7 +300,7 @@ const calcConfig = {
     setUnavailable(off: boolean) {
       row.classList.toggle('item-row--unavailable', off);
       plusOf(row).disabled = off;
-      if (off) minusOf(row).disabled = true;
+      minusOf(row).disabled = Number(qtyEl(row).textContent) === 0;
     },
   }));
 
@@ -352,7 +358,7 @@ const calcConfig = {
     itemRows.forEach((el, i) => {
       const id = el.dataset.id as string;
       const normal = normalPrice.get(id) ?? Number(el.dataset.price);
-      const offer = live[bareCode(id)];
+      const offer = rows[i].orderWindow ? undefined : live[bareCode(id)];
       const onOffer = offer !== undefined && offer.price < normal;
       const next = onOffer ? offer.price : normal;
 
@@ -374,6 +380,8 @@ const calcConfig = {
       cell.appendChild(document.createTextNode(`₹${next}`));
     });
   }
+
+  watchChristmas(form.update);
 
   function refreshSoldOut() {
     if (!CFG.workerUrl) return;
@@ -410,6 +418,7 @@ const calcConfig = {
       form.update();
     });
     plusOf(itemRows[i]).addEventListener('click', () => {
+      if (r.orderWindow && rows.some(row => row.orderWindow && row.getQty() > 0)) return;
       r.setQty(r.getQty() + 1);
       form.update();
     });

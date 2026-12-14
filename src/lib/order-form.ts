@@ -19,6 +19,7 @@
 import { computeQuote, isTimeInRange, type QuoteResult, type QuoteOk } from './pricing';
 import { publishNtfy, makeOnce } from './notify';
 import { MRP_CODES } from './dough';
+import { inOrderWindow, orderClock, christmasPreview, type OrderWindow } from './christmas-window';
 import type { SiteConfig } from '../schemas/site-config';
 import { deliveryPaused, deliveryPauseMessage, type DeliveryAvailability } from './delivery-availability';
 
@@ -72,6 +73,9 @@ export interface BasketRow {
    * exactly the question P0-E exists to answer.
    */
   normalPrice?: number;
+  orderWindow?: OrderWindow;
+  doughExcluded?: boolean;
+  contents?: string;
   /** Is this item still cooked inside the late-night window? */
   lateNight: boolean;
   getQty(): number;
@@ -85,7 +89,7 @@ export interface BasketRow {
    * out" is not, and telling somebody the wrong one sends them back at the
    * wrong hour.
    */
-  setUnavailable(off: boolean, reason?: 'time' | 'sold-out'): void;
+  setUnavailable(off: boolean, reason?: 'time' | 'sold-out' | 'seasonal'): void;
   /** Extras ordered on this line. The calculator has none; checkout may. */
   extras?: BasketExtra[];
 }
@@ -288,7 +292,7 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
 
   /** Earliest slot the kitchen will accept: now, or now + prep notice. */
   function earliest(): Date {
-    const n = new Date();
+    const n = orderClock();
     if (!preorderCheck.checked) return n;
     return new Date(Math.max(n.getTime() + delivery.preorder.min_hours_ahead * 3600000,
       kitchenAvailability.open ? 0 : Date.parse(kitchenAvailability.until || '') || 0));
@@ -303,7 +307,7 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
   }
 
   function applyNow() {
-    const n = new Date();
+    const n = orderClock();
     dateInput.value = dateStr(n);
     timeInput.value = timeStr(n);
     dateInput.min = dateStr(n);
@@ -380,10 +384,19 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
   function applyAvailability(state: KitchenState) {
     unavailableNames.clear();
     soldOutNames.clear();
+    let hasUnavailableChristmasCombo = false;
+    const christmasUnits = hooks.rows().reduce((count, row) => count + (row.orderWindow ? row.getQty() : 0), 0);
     hooks.rows().forEach((row) => {
       const isSoldOut = soldOutCodes.size > 0 && soldOutCodes.has(bareCode(row.id));
-      const off = state === 'closed' || (state === 'late_night' && !row.lateNight) || isSoldOut;
-      row.setUnavailable(off, isSoldOut ? 'sold-out' : 'time');
+      const now = orderClock().getTime();
+      const slot = preorderCheck.checked
+        ? Date.parse(dateInput.value + 'T' + timeInput.value + ':00+05:30')
+        : now;
+      const outsideOffer = !!row.orderWindow &&
+        (!inOrderWindow(row.orderWindow, now) || !inOrderWindow(row.orderWindow, slot));
+      if (outsideOffer && row.getQty() > 0) hasUnavailableChristmasCombo = true;
+      const off = state === 'closed' || (state === 'late_night' && !row.lateNight) || isSoldOut || outsideOffer;
+      row.setUnavailable(off, outsideOffer ? 'seasonal' : isSoldOut ? 'sold-out' : 'time');
       if (off) unavailableNames.add(row.name);
       // Marked, never deleted - the same treatment the time-of-day rules get.
       // Zeroing the quantity here DID remove the line from the basket on
@@ -393,7 +406,15 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
       if (isSoldOut) soldOutNames.add(row.name);
     });
 
-    if (state === 'closed') {
+    if (christmasUnits > 1) {
+      availabilityNote.hidden = false;
+      availabilityNote.className = 'calc-availability calc-availability--closed';
+      availabilityNote.textContent = 'Choose one Christmas combo per order.';
+    } else if (hasUnavailableChristmasCombo) {
+      availabilityNote.hidden = false;
+      availabilityNote.className = 'calc-availability calc-availability--closed';
+      availabilityNote.textContent = 'A Christmas combo is outside its offer dates. Remove it or choose a slot within the offer.';
+    } else if (state === 'closed') {
       availabilityNote.hidden = false;
       availabilityNote.className = 'calc-availability calc-availability--closed';
       availabilityNote.textContent = !kitchenAvailability.open &&
@@ -418,6 +439,7 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
       availabilityNote.hidden = true;
       availabilityNote.textContent = '';
     }
+    return hasUnavailableChristmasCombo || christmasUnits > 1;
   }
 
   function formatOpen(): string {
@@ -454,7 +476,7 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
     for (const it of chosenItems()) {
       const onOffer = it.normalPrice !== undefined && it.normalPrice > it.price;
       const isDrink = MRP_CODES.has((it.id ?? '').replace(/^(item|combo|addon)-/, ''));
-      if (onOffer || isDrink) {
+      if (onOffer || isDrink || it.doughExcluded) {
         hasExcluded = true;
       } else {
         spendable += it.price * it.getQty();
@@ -462,7 +484,7 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
       for (const extra of it.extras ?? []) {
         // An extra is never on offer, but it is excluded when the dish it sits
         // on is — the discount already covers the plate it arrives on.
-        if (onOffer) hasExcluded = true;
+        if (onOffer || it.doughExcluded) hasExcluded = true;
         else spendable += extra.price * extra.qty;
       }
     }
@@ -633,6 +655,7 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
           ? ` (offer ₹${it.price} each, normally ₹${it.normalPrice})`
           : '';
       lines.push(`${it.name} x${it.getQty()} — ₹${it.price * it.getQty()}${offerNote}`);
+      if (it.contents) lines.push(`  ${it.contents}`);
       // Indented under their dish, so the kitchen never has to ask which pizza
       // the extra cheese was for.
       for (const extra of it.extras ?? []) {
@@ -832,7 +855,14 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
       weatherNote.hidden = true;
     }
     // Availability first: it can empty the basket, so the subtotal is read after.
-    applyAvailability(state);
+    const blockedChristmasCombo = applyAvailability(state);
+    if (blockedChristmasCombo) {
+      clear(output);
+      output.appendChild(textEl('p', 'calc-note', 'Update the Christmas combo or time before continuing.'));
+      disableActions();
+      hooks.onUpdate?.({ subtotal: 0, result: null });
+      return;
+    }
 
     const sub = subtotal();
     timeRuleNote.textContent = `Rule at this time: ${timeRuleLabel(time)}`;
@@ -971,7 +1001,7 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
       return;
     }
     if (document.activeElement === timeInput || document.activeElement === dateInput) return;
-    const n = new Date();
+    const n = orderClock();
     if (timeInput.value === timeStr(n) && dateInput.value === dateStr(n)) return;
     applyNow();
     update();
@@ -1048,6 +1078,7 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
   }
 
   waLink.addEventListener('click', (event) => {
+    if (hooks.rows().some(row => row.orderWindow && row.getQty() > 0)) update();
     if (waLink.getAttribute('aria-disabled') === 'true') {
       event.preventDefault();
       // Greyed out, but a tap still deserves an answer. Run the same checks so
@@ -1064,9 +1095,10 @@ export function initOrderForm(CFG: OrderFormConfig, hooks: OrderFormHooks): Orde
     }
     if (isHandoff) {
       hooks.onHandoff?.();
-      notifyKitchen(alertText, 'checkout');
+      if (!christmasPreview()) notifyKitchen(alertText, 'checkout');
       return;
     }
+    if (christmasPreview()) { event.preventDefault(); return; }
     notifyKitchen(alertText, 'whatsapp');
   });
 

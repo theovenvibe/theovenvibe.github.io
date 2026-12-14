@@ -14,11 +14,16 @@ const graphs = html => [...html.matchAll(/<script\b[^>]*type="application\/ld\+j
 const menu = graphs(renderedMenu).find(n => n['@type']?.includes('Restaurant')).hasMenu;
 const records = menu.hasMenuSection.flatMap(s => s.hasMenuItem);
 const published = JSON.parse(readFileSync(join(root, 'menu.json'), 'utf8'));
-// The published catalogue already applies time-limited campaign expiry.
-const expected = [...published.Menu_Items.filter(i => i.status === 'available' && !i.combo_only).map(i => ({code: i.product_code, price:i.price, kind:'item'})), ...published.Combos.filter(i => i.status === 'available').map(i => ({code:i.combo_code,price:i.combo_price,kind:'combo'}))];
+// The evergreen schema and guide exclude client-scheduled offers.
+const expected = [...published.Menu_Items.filter(i => i.status === 'available' && !i.combo_only).map(i => ({code: i.product_code, price:i.price, kind:'item'})), ...published.Combos.filter(i => i.status === 'available' && !i.order_window).map(i => ({code:i.combo_code,price:i.combo_price,kind:'combo'}))];
 assert.equal(records.length, expected.length, 'Schema and live catalogue counts agree');
 for (const item of published.Menu_Items.filter(i => i.combo_only)) {
   assert.ok(!renderedMenu.includes(`id="dish-item-${item.product_code}"`), 'Combo-only component has no standalone menu card');
+}
+for (const combo of published.Combos.filter(c => c.order_window && c.status === 'available')) {
+  assert.ok(combo.dough_excluded, 'Scheduled promo combos are excluded from Dough');
+  assert.ok(renderedMenu.includes(`id="dish-combo-${combo.combo_code}"`), 'Scheduled promo has a menu card');
+  assert.ok(!records.some(i => i['@id'] === `${origin}/menu/#dish-combo-${combo.combo_code}`), 'Scheduled promo absent from evergreen schema');
 }
 for (const entry of expected) {
   assert.ok(source[entry.kind === 'item' ? 'Menu_Items' : 'Combos'].some(i => String(i[entry.kind === 'item' ? 'product_code' : 'combo_code']) === String(entry.code)));
