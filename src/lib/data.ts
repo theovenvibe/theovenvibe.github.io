@@ -110,7 +110,10 @@ export function displayDescription(item: { description: string }): string {
 
 const availableComponents = menu.Menu_Items.filter((item) => item.status === 'available');
 export const availableItems = availableComponents.filter((item) => !item.combo_only);
-export const availableCombos = menu.Combos.filter((c) => c.status === 'available');
+export const availableCombos = menu.Combos.filter((c) => c.status === 'available' && !c.order_window);
+export const christmasCombos = menu.Combos.filter((c) => c.status === 'available' && c.order_window);
+export const christmasWindow = christmasCombos[0]?.order_window;
+export const CHRISTMAS_GROUP = 'Christmas Combos';
 export const availableAddons = menu.Add_ons.filter((a) => a.status === 'available');
 
 /** Categories in menu.json order, each with its available items. */
@@ -144,6 +147,9 @@ export interface OrderableRow {
   group: string;
   /** Allowed extras for the dish or the main item in a combo. */
   addonIds?: string[];
+  orderWindow?: { starts_at: string; ends_at: string };
+  doughExcluded?: boolean;
+  contents?: string;
 }
 
 const lateNightOffCategories = new Set(site.delivery.late_night.unavailable_categories);
@@ -182,7 +188,7 @@ export const orderCatalog: OrderableRow[] = [
       addonIds: addonIdsFor(i),
     })),
   ),
-  ...availableCombos.map((combo) => {
+  ...[...christmasCombos, ...availableCombos].map((combo) => {
     const main = itemsByCode.get(combo.items_included[0]);
     return {
       id: `combo-${combo.combo_code}`,
@@ -193,8 +199,11 @@ export const orderCatalog: OrderableRow[] = [
           const item = itemsByCode.get(code);
           return item !== undefined && itemServedLateNight(item);
         }),
-      group: 'Combos',
-      addonIds: main ? addonIdsFor(main) : [],
+      group: combo.order_window ? CHRISTMAS_GROUP : 'Combos',
+      addonIds: !combo.order_window && main ? addonIdsFor(main) : [],
+      orderWindow: combo.order_window,
+      doughExcluded: combo.dough_excluded,
+      contents: combo.order_window ? displayDescription(combo) : undefined,
     };
   }),
   ...availableAddons.map((a) => ({

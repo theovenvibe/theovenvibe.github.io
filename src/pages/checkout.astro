@@ -201,6 +201,7 @@ const checkoutConfig = {
   import type { QuoteResult } from '../lib/pricing';
   import { pingCartActivity } from '../lib/cart-activity';
   import { getDeviceId } from '../lib/device';
+  import { christmasPreview, watchChristmas } from '../lib/christmas-window';
   import { fetchDistanceHint } from '../lib/distance-hint';
   import {
     fetchDough,
@@ -221,6 +222,7 @@ const checkoutConfig = {
 
   const configEl = document.getElementById('calc-config');
   const CFG: CheckoutConfig = JSON.parse(configEl?.textContent ?? '{}');
+  if (christmasPreview()) CFG.workerUrl = '';
   if (navaratriExpired()) {
     CFG.catalog = CFG.catalog.filter((row) => !isNavaratriCatalogId(row.id));
   }
@@ -243,7 +245,9 @@ const checkoutConfig = {
     const key = deviceId + '|' + phone;
     if (key === doughFetchedFor) return;
     doughFetchedFor = key;
-    dough = await fetchDough(CFG.workerUrl, deviceId, phone);
+    dough = await (christmasPreview()
+      ? Promise.resolve({ ...NO_DOUGH, balance: 100 })
+      : fetchDough(CFG.workerUrl, deviceId, phone));
     publishDough(dough.balance);
     // The number they just typed is the best identity this browser will ever
     // have — keep it, so the floating button recognises them on every other
@@ -293,7 +297,7 @@ const checkoutConfig = {
     const raised: { name: string; from: number; to: number }[] = [];
     for (const row of CFG.catalog) {
       const normal = normalPrice.get(row.id) ?? row.price;
-      const offer = live[bareCode(row.id)];
+      const offer = row.orderWindow ? undefined : live[bareCode(row.id)];
       const next = offer && offer.price < normal ? offer.price : normal;
       if (next > row.price) raised.push({ name: row.name, from: row.price, to: next });
       row.price = next;
@@ -401,6 +405,7 @@ const checkoutConfig = {
       const info = document.createElement('div');
       info.className = 'cart-line-info';
       info.appendChild(textEl('span', 'cart-line-name', row.name));
+      if (row.contents) info.appendChild(textEl('span', 'calc-note', row.contents));
       info.appendChild(priceLine(row));
       el.appendChild(info);
 
@@ -502,7 +507,9 @@ const checkoutConfig = {
    * from what is stored.
    */
   function changeQty(id: string, delta: number) {
-    const line = getCart().find((l) => l.id === id);
+    const cart = getCart();
+    if (delta > 0 && catalog.get(id)?.orderWindow && cart.some(line => catalog.get(line.id)?.orderWindow)) return;
+    const line = cart.find((l) => l.id === id);
     setItemQty(id, (line?.qty ?? 0) + delta);
     renderCart();
     form.update();
@@ -849,6 +856,9 @@ const checkoutConfig = {
         name: line.name,
         price: line.price,
         normalPrice: normalPrice.get(line.id),
+        doughExcluded: line.doughExcluded,
+        orderWindow: line.orderWindow,
+        contents: line.contents,
         lateNight: line.lateNight,
         // Extras ride with their dish into the subtotal and into the message.
         extras: line.extras.map((e) => ({ name: e.row.name, price: e.row.price, qty: e.qty })),
@@ -866,14 +876,14 @@ const checkoutConfig = {
             amount.textContent = rupee(line.price * line.qty);
           }
         },
-        setUnavailable(off: boolean, reason?: 'time' | 'sold-out') {
+        setUnavailable(off: boolean, reason?: 'time' | 'sold-out' | 'seasonal') {
           line.el.classList.toggle('cart-line--unavailable', off);
-          (line.el.querySelector('.qty-plus') as HTMLButtonElement).disabled = off;
+          (line.el.querySelector('.qty-plus') as HTMLButtonElement).disabled = off || !!line.orderWindow;
           // Rewritten every pass, not only on creation: an item that sells out
           // while this page is open must stop saying "not cooked at this time",
           // which would send the customer back at 11:30 for a drink we do not
           // have.
-          const label = reason === 'sold-out' ? 'Sold out right now' : 'Not cooked at this time';
+          const label = reason === 'seasonal' ? 'Outside Christmas offer dates' : reason === 'sold-out' ? 'Sold out right now' : 'Not cooked at this time';
           const existing = line.el.querySelector('.cart-line-note');
           if (off && existing) {
             existing.textContent = label;
@@ -886,6 +896,7 @@ const checkoutConfig = {
       })),
     emptyMessage: 'Your basket is empty — add something from the menu to see your total.',
   });
+  for (const row of CFG.catalog) if (row.orderWindow) { watchChristmas(form.update, row.orderWindow); break; }
 
   const handedOff = sessionStorage.getItem('ovenvibe.order_options.v1');
   if (handedOff) {
@@ -1071,7 +1082,7 @@ const checkoutConfig = {
 
   function onOrderSend() {
     const text = form.currentQuote().text;
-    if (!text || !onceOrder(`order:${text}`)) return;
+    if (christmasPreview() || !text || !onceOrder(`order:${text}`)) return;
     // The soft confirm — they have committed enough to open WhatsApp. Recorded
     // BEFORE captureOrder, because the order POST can still fail or be queued
     // by the outbox, and the customer tapping through is a fact either way.

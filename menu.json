@@ -2,6 +2,18 @@
   "_comment": "Menu data organized exactly as per Zomato catalogue",
   "Menu_Items": [
     {
+      "product_code": "XMAS26-DIP",
+      "item_id": 990001,
+      "category": "Sides & Snacks",
+      "subcategory": "Snacks",
+      "item_name": "Peri Peri Dip",
+      "display_name": "Peri Peri Dip",
+      "price": 29,
+      "description": "The Peri Peri Dip included in the Christmas Party Box.",
+      "status": "available",
+      "combo_only": true
+    },
+    {
       "product_code": "NAV2026001",
       "item_id": 49,
       "category": "Navaratri Special",
@@ -447,6 +459,66 @@
     }
   ],
   "Combos": [
+    {
+      "combo_code": "XMAS26-DUO",
+      "combo_name": "Christmas Pizza Duo",
+      "combo_price": 499,
+      "description": "Includes 1 Herb Paneer Delight Pizza, 1 Farmhouse Garden Pizza and 1 Small Spicy Peri Peri French Fries.",
+      "items_included": [
+        "745802364",
+        "900000007",
+        "997492919"
+      ],
+      "image_code": "XMAS26-DUO",
+      "status": "available",
+      "dough_excluded": true,
+      "order_window": {
+        "starts_at": "2026-12-24T06:00:00Z",
+        "ends_at": "2026-12-27T18:30:00Z"
+      }
+    },
+    {
+      "combo_code": "XMAS26-FRIES",
+      "combo_name": "Christmas Pizza & Fries",
+      "combo_price": 279,
+      "description": "Includes 1 Herb Paneer Delight Pizza and 1 Small Spicy Peri Peri French Fries.",
+      "items_included": [
+        "745802364",
+        "997492919"
+      ],
+      "image_code": "XMAS26-FRIES",
+      "status": "available",
+      "dough_excluded": true,
+      "order_window": {
+        "starts_at": "2026-12-24T06:00:00Z",
+        "ends_at": "2026-12-27T18:30:00Z"
+      }
+    },
+    {
+      "combo_code": "XMAS26-PARTY",
+      "combo_name": "Christmas Party Box",
+      "combo_price": 969,
+      "description": "Includes 2 Herb Paneer Delight Pizzas, 1 Farmhouse Garden Pizza, 2 Large Spicy Peri Peri French Fries and 2 Peri Peri Dips.",
+      "items_included": [
+        "745802364",
+        "900000007",
+        "997492920",
+        "XMAS26-DIP"
+      ],
+      "item_quantities": {
+        "745802364": 2,
+        "900000007": 1,
+        "997492920": 2,
+        "XMAS26-DIP": 2
+      },
+      "image_code": "XMAS26-PARTY",
+      "status": "available",
+      "dough_excluded": true,
+      "order_window": {
+        "starts_at": "2026-12-24T06:00:00Z",
+        "ends_at": "2026-12-27T18:30:00Z"
+      }
+    },
     {
       "combo_code": "900000101",
       "combo_name": "Firecracker Fizz Combo",

@@ -49,6 +49,9 @@ export const comboSchema = z.object({
   combo_price: price,
   description: z.string().min(1),
   items_included: z.array(code).min(1),
+  order_window: z.object({ starts_at: z.iso.datetime(), ends_at: z.iso.datetime() })
+    .refine(({ starts_at, ends_at }) => Date.parse(starts_at) < Date.parse(ends_at), 'Offer must end after it starts')
+    .optional(),
   item_quantities: z.record(z.string(), z.number().int().min(1).max(99)).optional(),
   image_code: code,
   status,
