@@ -217,3 +217,11 @@ Run `node ../theovenvibe-knowledge-graph/graph.mjs serve` and open
 `http://127.0.0.1:4178/` for the local developer dashboard. Use Overview to
 check or rebuild the index, Graph to trace evidence, Skills to copy a reusable
 Codex workflow, and Docs to browse approved project guides.
+
+Before QA, creating a branch, or preparing a PR or merge, find the applicable
+repository skill. From this checkout, try
+`node ../theovenvibe-knowledge-graph/graph.mjs search "frontend QA" --kind skill --repo frontend`.
+Load only the matching skill and the references it needs. Apply each repo's
+own workflow when working across both. If the index is missing or stale, open
+the matching file directly under `skills/` or the repo's agent-specific skill
+directory. A skill describes how to perform an operation once it is authorized.
