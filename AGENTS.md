@@ -197,3 +197,23 @@ PRD.md / PROGRESS.md     ← requirements / current state — read at session st
   raw Astro source over the live site. The correct fix is the owner
   flipping Settings → Pages → Source to "GitHub Actions"; ignore the red ✗
   until then.
+
+## Using the knowledge graph
+
+For cross-layer or unfamiliar changes, query the specific feature from this
+repository root. For example, look up the frontend quote and its Worker
+dependencies with `node ../theovenvibe-knowledge-graph/graph.mjs search feature:pricing --limit 1`.
+Substitute the feature ID or symbol for your task. Load only the relevant files,
+symbols, and tests, then verify the references against the source. For a small
+edit with a known file, open it directly.
+
+If the graph is stale or misses a connection, search the code directly. When a
+change affects an indexed route, schema, or business rule, update the source
+anchors as needed and run `node ../theovenvibe-knowledge-graph/graph.mjs refresh` and
+`node ../theovenvibe-knowledge-graph/graph.mjs check`. See the
+[knowledge graph guide](../theovenvibe-knowledge-graph/README.md).
+
+Run `node ../theovenvibe-knowledge-graph/graph.mjs serve` and open
+`http://127.0.0.1:4178/` for the local developer dashboard. Use Overview to
+check or rebuild the index, Graph to trace evidence, Skills to copy a reusable
+Codex workflow, and Docs to browse approved project guides.

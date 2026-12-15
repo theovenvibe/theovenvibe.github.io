@@ -1,3 +1,8 @@
+## 2026-12-16 — Local knowledge graph integration
+
+Added agent instructions for the sibling developer dashboard, focused source
+queries, and index maintenance. This change only updates project documentation.
+
 ## 2026-12-12 — December menu refresh ready for local approval
 
 Local frontend branch: `feature/december-menu-refresh`. Local Worker branch:
