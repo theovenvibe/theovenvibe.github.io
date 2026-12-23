@@ -1,3 +1,7 @@
+## 2026-12-23 — Choco Lava Cake
+
+Added the Desserts category with Choco Lava Cake at ₹99 per piece, marked 100% Pure Veg and Eggless. Prepared 600 × 400 WebP and AVIF versions of the owner-supplied photo. Build, gallery, menu, cart and rendered menu checks passed.
+
 ## 2026-12-12 — December menu refresh ready for local approval
 
 Local frontend branch: `feature/december-menu-refresh`. Local Worker branch:
