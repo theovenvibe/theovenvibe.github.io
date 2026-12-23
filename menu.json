@@ -456,6 +456,25 @@
       "price": 189,
       "description": "[veg preparation] Rich KitKat shake with KitKat, dark chocolate, milk and fresh cream, topped with KitKat and chocolate. 200 ml. No egg.",
       "status": "available"
+    },
+    {
+      "product_code": "DESSERT001",
+      "item_id": 990002,
+      "category": "Desserts",
+      "item_name": "Choco Lava Cake",
+      "display_name": "Choco Lava Cake",
+      "price": 99,
+      "description": "Rich, soft and moist eggless chocolate cake with an indulgent, molten chocolate centre. Served warm in an individual cup for the ultimate chocolate experience.",
+      "status": "available",
+      "veg": true,
+      "tags": [
+        "100% Pure Veg",
+        "Eggless"
+      ],
+      "serving": {
+        "amount": 1,
+        "unit": "piece"
+      }
     }
   ],
   "Combos": [
