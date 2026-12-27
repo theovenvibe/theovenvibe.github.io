@@ -90,7 +90,7 @@
       "subcategory": "Pizza",
       "item_name": "Zesty Onion Feast Pizza [Regular, 7 inches]",
       "display_name": "Zesty Onion Feast Pizza [Regular, 7 inches] 👨‍🍳",
-      "price": 159,
+      "price": 189,
       "description": "[veg preparation] Crisp onions with oregano seasoning.",
       "status": "available"
     },
@@ -101,7 +101,7 @@
       "subcategory": "Pizza",
       "item_name": "Ultimate Cheese Delight Pizza [Regular, 7 inches]",
       "display_name": "Ultimate Cheese Delight Pizza [Regular, 7 inches] 👨‍🍳",
-      "price": 159,
+      "price": 189,
       "description": "[veg preparation] Loaded with melted Mozzarella cheese.",
       "status": "available"
     },
@@ -112,7 +112,7 @@
       "subcategory": "Pizza",
       "item_name": "Golden Corn Classic Pizza [Regular, 7 inches]",
       "display_name": "Golden Corn Classic Pizza [Regular, 7 inches] 👨‍🍳",
-      "price": 169,
+      "price": 199,
       "description": "[veg preparation] Golden Corn Classic Pizza loaded with sweet corn, melting cheese, sliced black olives, and red paprika.",
       "status": "available"
     },
@@ -123,7 +123,7 @@
       "subcategory": "Pizza",
       "item_name": "Crunchy Capsicum Pizza [Regular, 7 inches]",
       "display_name": "Crunchy Capsicum Pizza [Regular, 7 inches] 👨‍🍳",
-      "price": 189,
+      "price": 219,
       "description": "[veg preparation] Bell peppers with cheese.",
       "status": "available"
     },
@@ -134,7 +134,7 @@
       "subcategory": "Pizza",
       "item_name": "Herb Paneer Delight Pizza [Regular, 7 inches]",
       "display_name": "Herb Paneer Delight Pizza [Regular, 7 inches] 👨‍🍳",
-      "price": 209,
+      "price": 239,
       "description": "[veg preparation] Loaded Smoky Paneer Tikka Pizza topped with melting cheese, jalapenos, and red paprika.",
       "status": "available"
     },
@@ -145,7 +145,7 @@
       "subcategory": "Pizza",
       "item_name": "Paneer Makhni Royale Pizza [Regular, 7 inches]",
       "display_name": "Paneer Makhni Royale Pizza [Regular, 7 inches] 👨‍🍳",
-      "price": 229,
+      "price": 259,
       "description": "[Veg preparation] Soft paneer cubes cooked in creamy makhni sauce with cashew paste.",
       "status": "available"
     },
@@ -156,7 +156,7 @@
       "subcategory": "Pizza",
       "item_name": "Vegie Onion Capsicum Pizza [Regular, 7 inches]",
       "display_name": "Vegie Onion Capsicum Pizza [Regular, 7 inches] 👨‍🍳",
-      "price": 219,
+      "price": 249,
       "description": "[veg preparation] Fresh onion and capsicum on cheesy base.",
       "status": "available"
     },
@@ -167,7 +167,7 @@
       "subcategory": "Pizza",
       "item_name": "Schezwan Firecracker Pizza",
       "display_name": "Schezwan Firecracker Pizza 🌶️ 🌶️",
-      "price": 269,
+      "price": 299,
       "description": "[veg preparation] Fiery Schezwan pizza with smoky paneer tikka, mozzarella, onion, capsicum, jalapeños, gherkins and red paprika. 8-inch, 4 slices. No egg.",
       "status": "available"
     },
@@ -178,7 +178,7 @@
       "subcategory": "Pizza",
       "item_name": "Schezwan Corn Crunch Pizza",
       "display_name": "Schezwan Corn Crunch Pizza 🌶️",
-      "price": 239,
+      "price": 269,
       "description": "[veg preparation] Sweet-spicy Schezwan pizza with golden corn, mozzarella, onion, capsicum, black olives and red paprika. 8-inch, 4 slices. No egg.",
       "status": "available",
       "combo_only": true
@@ -190,7 +190,7 @@
       "subcategory": "Pizza",
       "item_name": "Pickle Pop Pizza",
       "display_name": "Pickle Pop Pizza",
-      "price": 269,
+      "price": 279,
       "description": "[veg preparation] Tangy gherkin pizza with mozzarella, onion, capsicum, green olives, jalapeños, creamy mayo and Italian herbs. 8-inch, 4 slices. No egg.",
       "status": "unavailable"
     },
@@ -201,7 +201,7 @@
       "subcategory": "Pizza",
       "item_name": "Garlic Cheese Garden Pizza",
       "display_name": "Garlic Cheese Garden Pizza",
-      "price": 259,
+      "price": 289,
       "description": "[veg preparation] Buttery garlic pizza with mozzarella, onion, capsicum, sweet corn, olives, red paprika and a gentle black pepper kick. 8-inch, 4 slices. No egg.",
       "status": "available"
     },
@@ -212,7 +212,7 @@
       "subcategory": "Pizza",
       "item_name": "Farmhouse Garden Pizza",
       "display_name": "Farmhouse Garden Pizza",
-      "price": 249,
+      "price": 279,
       "description": "[veg preparation] Loaded farmhouse pizza with baby corn, sweet corn, capsicum, onion, black olives, jalapeños, mozzarella and Italian herbs. 8-inch, 4 slices. No egg.",
       "status": "available"
     },
@@ -245,7 +245,7 @@
       "subcategory": "Sandwiches",
       "item_name": "Fiery Chilli Cheese Mega Jumbo Melt",
       "display_name": "Fiery Chilli Cheese Mega Jumbo Melt",
-      "price": 129,
+      "price": 139,
       "description": "[veg preparation] Made with 2 slices of our biggest bread, each measuring approximately 7 inches diagonally, filled with melted cheese, creamy white cheese spread and fiery green chilli. Butter-grilled until golden and crisp, cut into 4 triangular pieces and served hot. One sandwich per serving. 100% pure veg, no egg.",
       "status": "available"
     },
@@ -256,7 +256,7 @@
       "subcategory": "Sandwiches",
       "item_name": "Paneer Tikka Mega Jumbo Melt",
       "display_name": "Paneer Tikka Mega Jumbo Melt",
-      "price": 169,
+      "price": 179,
       "description": "[veg preparation] Made with 2 slices of our biggest bread, each measuring approximately 7 inches diagonally, filled with paneer, onion, capsicum, carrot, a little cabbage, creamy tandoori mayo and melted cheese. Butter-grilled until golden and crisp, cut into 4 triangular pieces and served hot. One sandwich per serving. 100% pure veg, no egg.",
       "status": "available"
     },
@@ -267,7 +267,7 @@
       "subcategory": "Sandwiches",
       "item_name": "Cheesy Corn Mega Jumbo Melt",
       "display_name": "Cheesy Corn Mega Jumbo Melt",
-      "price": 149,
+      "price": 159,
       "description": "[veg preparation] Made with 2 slices of our biggest bread, each measuring approximately 7 inches diagonally, filled with sweet corn, melted cheese, creamy white cheese spread and a touch of chilli flakes. Butter-grilled until golden and crisp, cut into 4 triangular pieces and served hot. One sandwich per serving. 100% pure veg, no egg.",
       "status": "available"
     },
@@ -277,7 +277,7 @@
       "category": "Burgers",
       "item_name": "Classic Aloo Tikki Burger",
       "display_name": "Classic Aloo Tikki Burger",
-      "price": 89,
+      "price": 99,
       "description": "A crisp aloo tikki with onion, capsicum, cabbage and our signature sauces in a soft burger bun.",
       "status": "available"
     },
@@ -287,7 +287,7 @@
       "category": "Burgers",
       "item_name": "Spicy Schezwan Aloo Tikki Burger",
       "display_name": "Spicy Schezwan Aloo Tikki Burger",
-      "price": 89,
+      "price": 99,
       "description": "A crisp aloo tikki with bold Schezwan sauce, onion, capsicum and cabbage in a soft burger bun.",
       "status": "available"
     },
@@ -297,7 +297,7 @@
       "category": "Burgers",
       "item_name": "Cheese Aloo Tikki Burger",
       "display_name": "Cheese Aloo Tikki Burger",
-      "price": 99,
+      "price": 109,
       "description": "A crisp aloo tikki with a melted cheese slice, onion, capsicum, cabbage and our signature sauces in a soft burger bun.",
       "status": "available"
     },
@@ -307,7 +307,7 @@
       "category": "Burgers",
       "item_name": "Double Tikki Burger",
       "display_name": "Double Tikki Burger",
-      "price": 99,
+      "price": 109,
       "description": "Two crisp aloo tikkis with onion, capsicum, cabbage and our signature sauces in a soft burger bun.",
       "status": "available"
     },
@@ -317,7 +317,7 @@
       "category": "Burgers",
       "item_name": "Double Tikki Cheese Burger",
       "display_name": "Double Tikki Cheese Burger",
-      "price": 109,
+      "price": 119,
       "description": "Two crisp aloo tikkis with a melted cheese slice, onion, capsicum, cabbage and our signature sauces in a soft burger bun.",
       "status": "available"
     },
@@ -481,7 +481,7 @@
     {
       "combo_code": "XMAS26-DUO",
       "combo_name": "Christmas Pizza Duo",
-      "combo_price": 499,
+      "combo_price": 529,
       "description": "Includes 1 Herb Paneer Delight Pizza, 1 Farmhouse Garden Pizza and 1 Small Spicy Peri Peri French Fries.",
       "items_included": [
         "745802364",
@@ -499,7 +499,7 @@
     {
       "combo_code": "XMAS26-FRIES",
       "combo_name": "Christmas Pizza & Fries",
-      "combo_price": 279,
+      "combo_price": 309,
       "description": "Includes 1 Herb Paneer Delight Pizza and 1 Small Spicy Peri Peri French Fries.",
       "items_included": [
         "745802364",
@@ -516,7 +516,7 @@
     {
       "combo_code": "XMAS26-PARTY",
       "combo_name": "Christmas Party Box",
-      "combo_price": 969,
+      "combo_price": 999,
       "description": "Includes 2 Herb Paneer Delight Pizzas, 1 Farmhouse Garden Pizza, 2 Large Spicy Peri Peri French Fries and 2 Peri Peri Dips.",
       "items_included": [
         "745802364",
@@ -541,7 +541,7 @@
     {
       "combo_code": "900000101",
       "combo_name": "Firecracker Fizz Combo",
-      "combo_price": 319,
+      "combo_price": 349,
       "description": "Schezwan Firecracker Pizza paired with a chilled 330 ml Diet Coke.",
       "items_included": [
         "900000003",
@@ -553,7 +553,7 @@
     {
       "combo_code": "900000102",
       "combo_name": "Corn Crunch Fizz Combo",
-      "combo_price": 289,
+      "combo_price": 319,
       "description": "Schezwan Corn Crunch Pizza paired with a chilled 330 ml Diet Coke.",
       "items_included": [
         "900000004",
@@ -565,7 +565,7 @@
     {
       "combo_code": "900000103",
       "combo_name": "Farmhouse Fizz Combo",
-      "combo_price": 299,
+      "combo_price": 329,
       "description": "Farmhouse Garden Pizza paired with a chilled 330 ml Diet Coke.",
       "items_included": [
         "900000007",
@@ -590,7 +590,7 @@
     {
       "combo_code": "745802348",
       "combo_name": "Fiesta Pizza Combo",
-      "combo_price": 309,
+      "combo_price": 339,
       "description": "Our signature Herb Paneer Delight Pizza with crispy Peri Peri Fries and a chilled 250 ml Coca-Cola or Thums Up — whichever is in the fridge. A complete meal for pizza lovers.",
       "items_included": [
         "745802364",
@@ -602,7 +602,7 @@
     {
       "combo_code": "772085440",
       "combo_name": "Midnight Pizza Box Combo",
-      "combo_price": 219,
+      "combo_price": 249,
       "description": "Our Zesty Onion Feast Pizza with a small portion of Classic French Fries. Crisp, cheesy and easy to share — built for late nights and long evenings.",
       "items_included": [
         "745802369",
@@ -614,7 +614,7 @@
     {
       "combo_code": "831078982",
       "combo_name": "Farmhouse Garden Pizza with Oreo Cream Shake",
-      "combo_price": 409,
+      "combo_price": 439,
       "description": "One Farmhouse Garden Pizza with garden vegetables and melted cheese, plus one chilled Oreo Cream Shake.",
       "items_included": [
         "900000007",
@@ -626,7 +626,7 @@
     {
       "combo_code": "831078983",
       "combo_name": "Herb Paneer Delight Pizza with KitKat Chocolate Shake",
-      "combo_price": 399,
+      "combo_price": 429,
       "description": "One Herb Paneer Delight Pizza with smoky paneer tikka and melted mozzarella, plus one chilled KitKat Chocolate Shake.",
       "items_included": [
         "745802364",
